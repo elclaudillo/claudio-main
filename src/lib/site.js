@@ -9,6 +9,7 @@ export const { langOrder, langNames, langFullNames, socialLinks } = site;
 export const defaultLang = 'en';
 export const LIVE_CHANNEL = live.channel;
 export const LIVE_VIDEO = live.video || '';
+export const LIVE_CAPTION = live.caption || '';
 
 export const langPath = (lang) => (lang === defaultLang ? '/' : `/${lang}/`);
 

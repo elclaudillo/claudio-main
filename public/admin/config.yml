@@ -292,6 +292,11 @@ collections:
             widget: string
             required: false
             hint: "Optional. Paste a YouTube link (watch, youtu.be or /live/ URL) to always show that broadcast. Leave empty to follow the channel automatically."
+          - name: caption
+            label: Caption
+            widget: string
+            required: false
+            hint: "The line shown under the video on /live/. Leave empty to hide it."
 
   - name: site
     label: Site text

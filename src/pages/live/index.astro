@@ -1,6 +1,6 @@
 ---
 // Stream settings come from /admin (src/data/live.json).
-import { LIVE_CHANNEL, LIVE_VIDEO } from '../../lib/site.js';
+import { LIVE_CHANNEL, LIVE_VIDEO, LIVE_CAPTION } from '../../lib/site.js';
 const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
@@ -87,7 +87,7 @@ const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).
     <div id="flash" style="display:none; position:absolute; inset:0; background:#fff; pointer-events:none;"></div>
   </div>
 
-  <p id="caption" style="flex-shrink:0; z-index:30; margin:0; padding:7px 18px 0; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.62rem; line-height:1.4; letter-spacing:.02em; color:#c9c2ac; background:#000;">Generative clock streaming live, set to US Eastern, Miami tides</p>
+  {LIVE_CAPTION && <p id="caption" style="flex-shrink:0; z-index:30; margin:0; padding:7px 18px 0; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.62rem; line-height:1.4; letter-spacing:.02em; color:#c9c2ac; background:#000;">{LIVE_CAPTION}</p>}
   <footer style="position:relative; z-index:40; flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:4px 5vw calc(4px + env(safe-area-inset-bottom)); background:#0e223f; color:#c9c2ac; text-align:center;">
     <p id="notice" style="display:none; margin:0; font-size:.7rem; line-height:1.5; font-weight:600; color:#ffb3ab; max-width:46ch;"></p>
     <div id="navrow" style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
