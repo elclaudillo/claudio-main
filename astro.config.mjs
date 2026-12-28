@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { artImages } from './scripts/art-images.mjs';
 
-// TODO: switch to the final domain once it is decided.
-const site = 'https://claudiocastillo.netlify.app';
+const site = 'https://claudiocastillo.com';
 
 // The live-status check and the Live page's frame grabs go through these
 // paths. On Netlify they are proxy rewrites (netlify.toml); this mirrors them

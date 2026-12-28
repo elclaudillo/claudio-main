@@ -10,8 +10,8 @@ backend:
 
 media_folder: art
 public_folder: /art
-site_url: https://claudiocastillo.netlify.app
-display_url: https://claudiocastillo.netlify.app
+site_url: https://claudiocastillo.com
+display_url: https://claudiocastillo.com
 
 collections:
   - name: works
