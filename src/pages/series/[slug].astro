@@ -5,6 +5,7 @@
 import '../../styles/site.css';
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
+import Analytics from '../../components/Analytics.astro';
 import { img, socialLinks } from '../../lib/site.js';
 
 export async function getStaticPaths() {
@@ -17,6 +18,7 @@ const imageName = (path) => path.split('/').pop().replace(/\.[^.]+$/, '');
 const external = (url) => /^https?:/.test(url);
 const title = `${series.title} series — Claudio Castillo`;
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+const canonical = `${site}/series/${Astro.params.slug}/`;
 const first = imageName(series.pieces[0].image);
 // Squarest grid for the piece count: 4 -> 2x2, 6 -> 3x2, 9 -> 3x3.
 const cols = Math.max(Math.ceil(Math.sqrt(series.pieces.length)), Math.min(series.pieces.length, 2));
@@ -43,12 +45,15 @@ const ratio = Math.min(Math.max(Math.min(...ratios), 0.5), 1.6).toFixed(3);
   </script>
   <title>{title}</title>
   <meta name="description" content={series.intro || `${series.title}: ${series.pieces.map((p) => p.title).join(', ')}.`}>
+  <link rel="canonical" href={canonical}>
   <meta property="og:title" content={title}>
+  <meta property="og:url" content={canonical}>
   <meta property="og:image" content={site + img('lg', first)}>
   <link rel="icon" href="/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <Analytics />
 </head>
 <body>
 

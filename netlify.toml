@@ -5,6 +5,14 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# One address for search engines: the Netlify address goes to the real domain.
+# Deploy previews (deploy-preview-N--claudiocastillo.netlify.app) are not affected.
+[[redirects]]
+  from = "https://claudiocastillo.netlify.app/*"
+  to = "https://claudiocastillo.com/:splat"
+  status = 301
+  force = true
+
 # Live status: the home page and /live/ ask YouTube's channel page which
 # broadcast is on air. Same-origin proxy avoids CORS. app=desktop: without it
 # YouTube redirects iPhone and iPad browsers to m.youtube.com and the check fails.

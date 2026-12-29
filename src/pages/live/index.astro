@@ -1,5 +1,6 @@
 ---
 // Stream settings come from /admin (src/data/live.json).
+import Analytics from '../../components/Analytics.astro';
 import { LIVE_CHANNEL, LIVE_VIDEO, LIVE_CAPTION } from '../../lib/site.js';
 const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).replace(/</g, '\\u003c');
 ---
@@ -12,6 +13,7 @@ const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live — Claudio Castillo</title>
+<link rel="canonical" href={new URL('/live/', Astro.site).href}>
 <meta name="description" content="Live from Claudio Castillo. Grab the second you are watching.">
 <link rel="icon" href="/icon-192.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -61,6 +63,7 @@ const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).
     #printSheet img { display:block; width:100%; height:auto; }
   }
 </style>
+<Analytics />
 </head>
 <body>
 <div style="position:fixed; inset:0; height:100dvh; background:#000; display:flex; flex-direction:column;">

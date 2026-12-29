@@ -5,6 +5,7 @@
 // Pages without a slideshow pass `image` for the page's preview picture.
 import '../styles/site.css';
 import Logo from './Logo.astro';
+import Analytics from './Analytics.astro';
 import {
   langOrder, langNames, langFullNames, socialLinks, defaultLang, LIVE_CHANNEL,
   langPath, strings, workSections, sectionPath, videoEmbed, img,
@@ -67,6 +68,7 @@ const pageData = {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href={firstImage}>
+  <Analytics />
 </head>
 <body>
 
