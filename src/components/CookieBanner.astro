@@ -8,7 +8,7 @@ const { lang = 'en' } = Astro.props;
 const t = cookieText[lang] || cookieText.en;
 ---
 <section class="cc-cookies" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-label={t.settings} tabindex="-1" hidden data-cookies>
-  <p>{t.text}</p>
+  <p>{t.text} <a href="/privacy/">{t.privacy}</a></p>
   <div>
     <button type="button" data-cookies-choice="no">{t.decline}</button>
     <button type="button" data-cookies-choice="yes">{t.accept}</button>
@@ -28,6 +28,7 @@ const t = cookieText[lang] || cookieText.en;
   .cc-cookies[hidden] { display: none; }
   .cc-cookies:focus { outline: none; }
   .cc-cookies p { margin: 0 0 12px; }
+  .cc-cookies a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .cc-cookies div { display: flex; gap: 10px; }
   .cc-cookies button {
     flex: 1; min-height: 40px; padding: 8px 12px; cursor: pointer;

@@ -332,6 +332,9 @@ button { font-family: "Inter", sans-serif; }
 .cc-footer-social a:hover { background: var(--footer-icon); color: var(--footer-bg); border-color: var(--footer-icon); }
 .cc-footer-social svg { width: 22.4px; height: 22.4px; fill: currentColor; }
 .cc-cookie-link { margin-top: 14px; padding: 4px 6px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 0.75rem; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.cc-privacy { max-width: 720px; margin: 0 auto; }
+.cc-privacy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.cc-privacy .cc-cookie-link { margin: 0; padding: 0; font-size: inherit; }
 .cc-cookie-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .cc-install { max-width: 640px; margin: 26px auto 0; font-size: 0.8rem; color: var(--footer-note); }
 

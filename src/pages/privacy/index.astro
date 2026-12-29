@@ -1,0 +1,112 @@
+---
+// Privacy policy, English only (footers and the cookie banner link here in
+// every language). Update it, and the date, whenever the site starts or stops
+// using an outside service, or stores something new in the browser.
+import '../../styles/site.css';
+import Analytics from '../../components/Analytics.astro';
+import CookieBanner from '../../components/CookieBanner.astro';
+import { cookieText } from '../../lib/cookie-text.js';
+import { socialLinks } from '../../lib/site.js';
+
+const updated = 'December 29, 2026';
+const mail = socialLinks.find((s) => s.href.startsWith('mailto:')).href;
+const email = mail.replace('mailto:', '');
+const canonical = new URL('/privacy/', Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script is:inline>
+    // Same theme rule as the home page: saved choice, else the system setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('cc-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <title>Privacy policy — Claudio Castillo</title>
+  <meta name="description" content="What claudiocastillo.com collects about visitors, the outside services it uses, and your choices.">
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <Analytics />
+</head>
+<body>
+
+<nav class="cc-nav cc-series-nav">
+  <a class="cc-series-back" href="/">← claudio castillo</a>
+</nav>
+
+<main class="cc-works cc-series-page">
+  <div class="cc-heading">
+    <h2>Privacy policy</h2>
+    <div class="cc-rule"></div>
+    <p class="cc-series-intro">Last updated {updated}</p>
+  </div>
+
+  <div class="cc-doc-body cc-privacy">
+    <p>This policy covers claudiocastillo.com, the website of Claudio Castillo, an artist based in Miami, Florida, who is responsible for the information described here. Questions and requests: <a href={mail}>{email}</a>.</p>
+
+    <h3>In short</h3>
+    <ul>
+      <li>You don’t need an account, and there are no forms to fill in.</li>
+      <li>Google Analytics runs only if you accept it.</li>
+      <li>We don’t sell your information or show advertising.</li>
+      <li>Videos, fonts and hosting come from other companies, which receive your IP address when your browser connects to them.</li>
+    </ul>
+
+    <h3>Google Analytics, only if you accept</h3>
+    <p>If you click Accept in the cookie banner, we use Google Analytics, loaded through Google Tag Manager, to understand how the site is used. It records things like the pages you view, links and videos you click, roughly where you are (such as your city), your type of device and browser, and how you reached the site. Advertising features are switched off.</p>
+    <p>It sets cookies whose names start with <strong>_ga</strong>, which last up to two years. Google removes the detailed visit records automatically after the retention period set in our Analytics account. If you decline, Analytics doesn’t load and these cookies aren’t set.</p>
+    <p>You can change your choice at any time: <button class="cc-cookie-link" type="button" data-cookie-settings>{cookieText.en.settings}</button></p>
+
+    <h3>Stored in your browser</h3>
+    <p>The site keeps two small settings on your own device. They aren’t used to identify you, and clearing your browser’s site data removes them.</p>
+    <ul>
+      <li><strong>cc-cookies</strong>: whether you accepted or declined Analytics. We ask again after 180 days.</li>
+      <li><strong>cc-theme</strong>: light or dark mode, if you choose one.</li>
+    </ul>
+
+    <h3>Videos from YouTube</h3>
+    <p>Videos are played by YouTube, which is owned by Google. The <a href="/live/">Live page</a> loads the YouTube player as soon as you open it. Sample videos elsewhere use YouTube’s privacy-enhanced player, and in the slideshows on some pages they start by themselves. When a player loads, YouTube receives your IP address and details about your browser, and may store cookies or similar data on your device. The cookie banner doesn’t control this.</p>
+
+    <h3>Fonts and hosting</h3>
+    <p>The site’s lettering comes from Google Fonts, so your browser connects to Google when a page opens. The site is hosted by Netlify, which processes your IP address and basic request details to deliver pages and keep the service secure.</p>
+
+    <h3>If you contact us</h3>
+    <p>If you email Claudio, he receives your address and whatever you write, uses it to reply, and keeps it only as long as needed for the conversation or any resulting work. Links to social networks and other sites lead to services with their own privacy policies.</p>
+
+    <h3>Who can see this information</h3>
+    <p>Claudio, the people who help run this website, and the companies named above, which handle it under their own terms: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google and YouTube</a> and <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify</a>. We may also disclose information if the law requires it. These companies may process information in the United States and other countries.</p>
+
+    <h3>Your rights</h3>
+    <p>Depending on where you live, you may have the right to ask for a copy of your information, to have it corrected or deleted, or to object to how it is used. Email <a href={mail}>{email}</a> to make a request. We may not be able to tell which Analytics records are yours, because we don’t collect your name with them.</p>
+    <p>If you are in the European Economic Area, the United Kingdom or Switzerland, we rely on your consent for Analytics, which you can withdraw at any time, and on our legitimate interest in running and securing the site and answering messages for the rest. You can also complain to your local data protection authority.</p>
+
+    <h3>Children</h3>
+    <p>This site isn’t directed at children under 13, and we don’t knowingly collect their information.</p>
+
+    <h3>Changes</h3>
+    <p>If this policy changes, we’ll post the new version here and update the date at the top.</p>
+  </div>
+</main>
+
+<footer class="cc-footer">
+  <div class="cc-footer-social">
+    {socialLinks.map((s) => (
+      <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.path} /></svg>
+      </a>
+    ))}
+  </div>
+  <button class="cc-cookie-link" type="button" data-cookie-settings>{cookieText.en.settings}</button>
+</footer>
+
+<CookieBanner />
+</body>
+</html>
