@@ -6,6 +6,8 @@
 import '../styles/site.css';
 import Logo from './Logo.astro';
 import Analytics from './Analytics.astro';
+import CookieBanner from './CookieBanner.astro';
+import { cookieText } from '../lib/cookie-text.js';
 import {
   langOrder, langNames, langFullNames, socialLinks, defaultLang, LIVE_CHANNEL,
   langPath, strings, workSections, sectionPath, videoEmbed, img,
@@ -127,6 +129,7 @@ const pageData = {
     ))}
   </div>
   <p class="cc-install">{t.installNote}</p>
+  <button class="cc-cookie-link" type="button" data-cookie-settings>{cookieText[lang].settings}</button>
 </footer>
 
 <a class="cc-to-top" href="#top" aria-label={t.backToTop} title={t.backToTop} data-to-top>
@@ -160,5 +163,6 @@ const pageData = {
   initVideo();
   initHome(JSON.parse(document.getElementById('cc-data')!.textContent!));
 </script>
+<CookieBanner lang={lang} />
 </body>
 </html>

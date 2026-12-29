@@ -6,6 +6,8 @@ import '../../styles/site.css';
 import { getCollection } from 'astro:content';
 import sharp from 'sharp';
 import Analytics from '../../components/Analytics.astro';
+import CookieBanner from '../../components/CookieBanner.astro';
+import { cookieText } from '../../lib/cookie-text.js';
 import { img, socialLinks } from '../../lib/site.js';
 
 export async function getStaticPaths() {
@@ -106,6 +108,7 @@ const ratio = Math.min(Math.max(Math.min(...ratios), 0.5), 1.6).toFixed(3);
       </a>
     ))}
   </div>
+  <button class="cc-cookie-link" type="button" data-cookie-settings>{cookieText.en.settings}</button>
 </footer>
 
 <script>
@@ -113,5 +116,6 @@ const ratio = Math.min(Math.max(Math.min(...ratios), 0.5), 1.6).toFixed(3);
   initVideo();
 </script>
 
+<CookieBanner />
 </body>
 </html>

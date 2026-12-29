@@ -1,0 +1,56 @@
+---
+// Asks before Google Analytics loads (see Analytics.astro). Goes at the end of
+// <body>. Any element with data-cookie-settings opens it again, so a visitor
+// can change their mind. Colors fall back to the dark set on /live/, which
+// does not use site.css.
+import { cookieText } from '../lib/cookie-text.js';
+const { lang = 'en' } = Astro.props;
+const t = cookieText[lang] || cookieText.en;
+---
+<section class="cc-cookies" lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} aria-label={t.settings} tabindex="-1" hidden data-cookies>
+  <p>{t.text}</p>
+  <div>
+    <button type="button" data-cookies-choice="no">{t.decline}</button>
+    <button type="button" data-cookies-choice="yes">{t.accept}</button>
+  </div>
+</section>
+
+<style>
+  .cc-cookies {
+    position: fixed; z-index: 90; box-sizing: border-box;
+    left: max(16px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom));
+    width: min(380px, calc(100vw - 32px)); padding: 16px 18px;
+    font-size: 0.82rem; line-height: 1.5; text-align: start;
+    color: var(--body, #d6cfc2); background: var(--surface, #18191d);
+    border: 1px solid var(--btn-border, rgba(255,255,255,0.22)); border-radius: 4px;
+    box-shadow: 0 8px 30px var(--shadow, rgba(0,0,0,0.55));
+  }
+  .cc-cookies[hidden] { display: none; }
+  .cc-cookies:focus { outline: none; }
+  .cc-cookies p { margin: 0 0 12px; }
+  .cc-cookies div { display: flex; gap: 10px; }
+  .cc-cookies button {
+    flex: 1; min-height: 40px; padding: 8px 12px; cursor: pointer;
+    font: inherit; font-weight: 600; color: var(--text, #ece6da); background: none;
+    border: 1px solid var(--btn-border-hover, rgba(255,255,255,0.5)); border-radius: 2px;
+  }
+  .cc-cookies button:hover { border-color: var(--gold, #d0a650); }
+  .cc-cookies button:focus-visible { outline: 2px solid var(--gold, #d0a650); outline-offset: 2px; }
+  @media print { .cc-cookies { display: none; } }
+</style>
+
+<script is:inline>
+  (function () {
+    var box = document.querySelector('[data-cookies]'), opener = null;
+    if (!window.ccCookies.get()) box.hidden = false;
+    document.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-cookie-settings]');
+      if (open) { opener = open; box.hidden = false; box.focus(); return; }
+      var b = e.target.closest('[data-cookies-choice]');
+      if (!b) return;
+      box.hidden = true;
+      window.ccCookies.set(b.getAttribute('data-cookies-choice'));
+      if (opener) { opener.focus(); opener = null; }
+    });
+  })();
+</script>

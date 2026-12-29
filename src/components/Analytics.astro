@@ -1,12 +1,51 @@
 ---
 // Google Tag Manager, which loads Google Analytics (GA4, set up inside the
-// container). Goes in <head> of every public page. Real builds only: visits
-// are not counted in `npm run dev`, on localhost or on Netlify previews.
+// container). Goes in <head> of every public page. Nothing is requested from
+// Google until the visitor accepts in CookieBanner.astro. The choice is kept
+// in localStorage "cc-cookies" ("yes:<time>" or "no:<time>") and asked again
+// after 180 days. Visits are only counted on claudiocastillo.com, not on
+// localhost or Netlify previews.
 ---
-{import.meta.env.PROD && (
-  <script is:inline>
-    if (location.hostname === 'claudiocastillo.com') {
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WCZFT26F');
+<script is:inline>
+  window.ccCookies = (function () {
+    var KEY = 'cc-cookies', DAYS = 180, session = '', loaded = false;
+    function get() {
+      var v = session;
+      try { v = localStorage.getItem(KEY) || session; } catch (e) {}
+      var p = v.split(':');
+      return (p[0] === 'yes' || p[0] === 'no') && Date.now() - p[1] < DAYS * 864e5 ? p[0] : '';
     }
-  </script>
-)}
+    function clear() {
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (!/^_ga(_|$)/.test(n)) return;
+        ['', '; domain=' + location.hostname].forEach(function (d) {
+          document.cookie = n + '=; path=/; max-age=0' + d;
+        });
+      });
+    }
+    function load() {
+      if (loaded || location.hostname !== 'claudiocastillo.com') return;
+      loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      // Visit statistics only: advertising storage stays off.
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WCZFT26F';
+      document.head.appendChild(s);
+    }
+    function set(choice) {
+      session = choice + ':' + Date.now();
+      try { localStorage.setItem(KEY, session); } catch (e) {}
+      if (choice === 'yes') return load();
+      clear();
+      // Already running: only a reload stops it.
+      if (loaded) location.reload();
+    }
+    if (get() === 'yes') load(); else clear();
+    return { get: get, set: set };
+  })();
+</script>

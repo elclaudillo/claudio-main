@@ -1,6 +1,7 @@
 ---
 // Stream settings come from /admin (src/data/live.json).
 import Analytics from '../../components/Analytics.astro';
+import CookieBanner from '../../components/CookieBanner.astro';
 import { LIVE_CHANNEL, LIVE_VIDEO, LIVE_CAPTION } from '../../lib/site.js';
 const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).replace(/</g, '\\u003c');
 ---
@@ -101,6 +102,7 @@ const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).
     </div>
     <div id="socials" style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:center;"></div>
     <p id="strapline" style="margin:0; font-size:.66rem; letter-spacing:.04em; color:#c9c2ac;">One click saves the second you are watching <span style="opacity:.5;">· build 12</span></p>
+    <button type="button" data-cookie-settings style="margin:0; padding:2px 6px; border:0; background:none; cursor:pointer; font-size:.62rem; color:#c9c2ac; text-decoration:underline;">Cookie settings</button>
   </footer>
 </div>
 
@@ -631,5 +633,6 @@ const liveConfig = JSON.stringify({ channel: LIVE_CHANNEL, video: LIVE_VIDEO }).
   });
 })();
 </script>
+<CookieBanner />
 </body>
 </html>
